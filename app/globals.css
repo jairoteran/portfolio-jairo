@@ -1,0 +1,186 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-mono: var(--font-ubuntu-mono), monospace;
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+}
+
+:root {
+  color-scheme: dark;
+  --background: oklch(0.16 0 0);
+  --foreground: oklch(0.96 0 0);
+  --primary: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.64 0 0);
+  --border: oklch(0.96 0 0 / 12%);
+}
+
+@layer base {
+  body {
+    @apply bg-background font-mono text-foreground;
+  }
+}
+
+.portfolio-animating .portfolio-reveal,
+.portfolio-animating .portfolio-sections > section {
+  animation: portfolio-reveal 520ms ease forwards;
+  animation-delay: var(--reveal-delay, 980ms);
+}
+
+.portfolio-sections > section:nth-child(1) {
+  --reveal-delay: 1060ms;
+}
+
+.portfolio-sections > section:nth-child(2) {
+  --reveal-delay: 1150ms;
+}
+
+.portfolio-sections > section:nth-child(3) {
+  --reveal-delay: 1240ms;
+}
+
+.portfolio-sections > section:nth-child(4) {
+  --reveal-delay: 1330ms;
+}
+
+.portfolio-sections > section:nth-child(5) {
+  --reveal-delay: 1420ms;
+}
+
+.portfolio-sections > section:nth-child(6) {
+  --reveal-delay: 1510ms;
+}
+
+@keyframes portfolio-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pixel-loader__pixel {
+  width: 0.35rem;
+  height: 0.35rem;
+  background: var(--foreground);
+  opacity: 0.08;
+  animation: pixel-loader-pulse 900ms steps(2, end) infinite;
+  animation-delay: calc(var(--pixel-index) * 32ms);
+}
+
+.pixel-loader__label {
+  color: var(--muted-foreground);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.pixel-loader__ellipsis {
+  display: inline-block;
+  width: 1.5rem;
+  overflow: hidden;
+  vertical-align: bottom;
+  animation: pixel-loader-ellipsis 900ms steps(4, end) infinite;
+}
+
+@keyframes pixel-loader-pulse {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  45%,
+  60% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes pixel-loader-ellipsis {
+  from {
+    width: 0;
+  }
+  to {
+    width: 1.5rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor-active,
+  .custom-cursor-active * {
+    cursor: none !important;
+  }
+
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform;
+    transition: opacity 120ms ease;
+  }
+
+  .custom-cursor.is-visible {
+    opacity: 1;
+  }
+
+  .custom-cursor::before {
+    content: "";
+    position: absolute;
+    width: 0.4rem;
+    height: 0.4rem;
+    border: 1px solid oklch(0.78 0 0);
+    transform: translate(-50%, -50%);
+    transition:
+      width 160ms ease,
+      height 160ms ease,
+      border-color 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .custom-cursor.is-interactive::before {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-color: oklch(0.96 0 0);
+    background: oklch(0.96 0 0 / 8%);
+  }
+
+  .custom-cursor.is-pressed::before {
+    width: 0.25rem;
+    height: 0.25rem;
+    background: oklch(0.96 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-animating .portfolio-reveal,
+  .portfolio-animating .portfolio-sections > section {
+    animation: none;
+  }
+
+  .pixel-loader__pixel,
+  .pixel-loader__ellipsis {
+    animation: none;
+  }
+
+  .pixel-loader__pixel:nth-child(2n) {
+    opacity: 0.45;
+  }
+
+  .custom-cursor {
+    display: none;
+  }
+
+  .custom-cursor-active,
+  .custom-cursor-active * {
+    cursor: auto !important;
+  }
+}
