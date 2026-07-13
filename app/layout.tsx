@@ -11,16 +11,16 @@ const ubuntuMono = Ubuntu_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Jairo Teran — Ingeniero en Tecnologías de la Información',
+  title: 'Jairo Teran — Information Technology Engineer',
   description:
-    'Portafolio de Jairo Teran, Ingeniero en Tecnologías de la Información y desarrollador web en Ambato, Ecuador.',
+    'Portfolio of Jairo Teran, Information Technology Engineer and web developer based in Ambato, Ecuador.',
   icons: {
     icon: '/icon.svg',
   },
   alternates: {
     languages: {
-      es: '/',
-      en: '/en',
+      en: '/',
+      es: '/es',
     },
   },
 }
@@ -36,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={`${ubuntuMono.variable} bg-background`}>
+    <html lang="en" className={`${ubuntuMono.variable} bg-background`}>
       <body>
         <PixelLoader />
         {children}

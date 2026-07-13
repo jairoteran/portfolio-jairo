@@ -7,7 +7,7 @@ const PIXELS = Array.from({ length: 28 }, (_, index) => index)
 
 export function PixelLoader() {
   const pathname = usePathname()
-  const isEnglish = pathname.startsWith("/en")
+  const isSpanish = pathname.startsWith("/es")
   const [isLeaving, setIsLeaving] = useState(false)
   const [isVisible, setIsVisible] = useState(true)
 
@@ -49,7 +49,7 @@ export function PixelLoader() {
       }`}
       role="status"
       aria-live="polite"
-      aria-label={isEnglish ? "Loading portfolio" : "Cargando portafolio"}
+      aria-label={isSpanish ? "Cargando portafolio" : "Loading portfolio"}
     >
       <div className="flex flex-col items-center gap-5">
         <div
@@ -65,7 +65,7 @@ export function PixelLoader() {
           ))}
         </div>
         <p className="pixel-loader__label">
-          {isEnglish ? "Loading" : "Cargando"}
+          {isSpanish ? "Cargando" : "Loading"}
           <span className="pixel-loader__ellipsis">...</span>
         </p>
       </div>

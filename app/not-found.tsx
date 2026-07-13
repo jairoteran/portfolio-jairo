@@ -12,16 +12,16 @@ export default function NotFound() {
           404
         </p>
         <h1 className="mt-5 text-sm uppercase tracking-[0.25em] text-muted-foreground">
-          Página no encontrada
+          Page not found
         </h1>
         <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-          Parece que estos píxeles terminaron fuera de lugar.
+          Looks like these pixels ended up out of place.
         </p>
         <Link
           href="/"
           className="mt-8 inline-flex border border-border px-4 py-2 text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:border-muted-foreground hover:text-foreground"
         >
-          Volver al inicio
+          Back home
         </Link>
       </div>
     </main>

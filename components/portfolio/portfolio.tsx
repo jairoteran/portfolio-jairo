@@ -10,6 +10,7 @@ import { Projects } from "./projects"
 import { ScrollProgress } from "./scroll-progress"
 import { Sidebar } from "./sidebar"
 import { Skills } from "./skills"
+import { SpotifySidebarPlayer } from "./spotify-now-playing"
 import type { Language } from "./types"
 
 export function Portfolio({ language }: { language: Language }) {
@@ -23,7 +24,10 @@ export function Portfolio({ language }: { language: Language }) {
       <ScrollProgress />
       <BackToTop language={language} />
       <div className="relative z-10 lg:flex lg:justify-between lg:gap-12">
-        <Sidebar language={language} />
+        <Sidebar
+          language={language}
+          spotify={<SpotifySidebarPlayer language={language} />}
+        />
         <main
           className="py-16 lg:w-[56%] lg:py-24"
           id={contentId}

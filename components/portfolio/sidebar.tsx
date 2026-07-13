@@ -52,7 +52,13 @@ const NAV = {
   ],
 } satisfies Record<Language, { id: string; label: string }[]>
 
-export function Sidebar({ language }: { language: Language }) {
+export function Sidebar({
+  language,
+  spotify,
+}: {
+  language: Language
+  spotify?: React.ReactNode
+}) {
   const [active, setActive] = useState("sobre-mi")
   const nav = NAV[language]
 
@@ -105,19 +111,20 @@ export function Sidebar({ language }: { language: Language }) {
         </p>
         <div className="mt-5 flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground">
           <Link
-            href="/"
+            href="/es"
             className={language === "es" ? "text-foreground" : "hover:text-foreground"}
           >
             ES
           </Link>
           <span aria-hidden="true">/</span>
           <Link
-            href="/en"
+            href="/"
             className={language === "en" ? "text-foreground" : "hover:text-foreground"}
           >
             EN
           </Link>
         </div>
+        {spotify}
       </div>
 
       <nav
@@ -135,10 +142,10 @@ export function Sidebar({ language }: { language: Language }) {
                   className="group flex items-center gap-4 py-1"
                 >
                   <span
-                    className={`h-px transition-all duration-300 ${
+                    className={`h-[2px] bg-repeat-x transition-all duration-300 [background-image:repeating-linear-gradient(to_right,currentColor_0_0.28rem,transparent_0.28rem_0.5rem)] ${
                       isActive
-                        ? "w-16 bg-primary"
-                        : "w-8 bg-muted-foreground/40 group-hover:w-12 group-hover:bg-foreground"
+                        ? "w-16 text-primary"
+                        : "w-8 text-muted-foreground/35 group-hover:w-12 group-hover:text-foreground"
                     }`}
                   />
                   <span

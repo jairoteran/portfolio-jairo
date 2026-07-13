@@ -1,7 +1,7 @@
 import { SectionHeading } from "./section-heading"
 import type { Language } from "./types"
 
-const GITHUB_USERNAME = "jairoteran"
+const GITHUB_USERNAME = process.env.GITHUB_USERNAME ?? "jairoteran"
 
 type ContributionDay = {
   date: string

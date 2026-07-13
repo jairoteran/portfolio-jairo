@@ -30,6 +30,61 @@
   animation-delay: var(--reveal-delay, 980ms);
 }
 
+.portfolio-sections {
+  counter-reset: portfolio-section;
+}
+
+.portfolio-sections > section {
+  counter-increment: portfolio-section;
+  position: relative;
+  padding-top: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+.portfolio-sections > section::before,
+.portfolio-sections > section::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.portfolio-sections > section::before {
+  top: 0;
+  right: 0;
+  left: 2.65rem;
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    oklch(0.96 0 0 / 46%) 0 0.42rem,
+    transparent 0.42rem 0.72rem
+  );
+  opacity: 0.72;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation:
+    section-line-draw 620ms steps(12, end) forwards,
+    section-line-pulse 3.6s steps(2, end) infinite;
+  animation-delay:
+    calc(var(--reveal-delay, 980ms) + 160ms),
+    calc(var(--reveal-delay, 980ms) + 900ms);
+}
+
+.portfolio-sections > section::after {
+  content: "0" counter(portfolio-section);
+  top: -0.45rem;
+  left: 0;
+  width: auto;
+  height: auto;
+  background: var(--background);
+  padding-right: 0.55rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: oklch(0.96 0 0 / 58%);
+  opacity: 0;
+  transform: translateY(0.25rem);
+  animation: section-number-reveal 420ms ease forwards;
+  animation-delay: calc(var(--reveal-delay, 980ms) + 80ms);
+}
+
 .portfolio-sections > section:nth-child(1) {
   --reveal-delay: 1060ms;
 }
@@ -59,6 +114,25 @@
     opacity: 0;
     transform: translateY(10px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes section-line-draw {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes section-line-pulse {
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@keyframes section-number-reveal {
   to {
     opacity: 1;
     transform: translateY(0);
@@ -164,6 +238,20 @@
   .portfolio-animating .portfolio-reveal,
   .portfolio-animating .portfolio-sections > section {
     animation: none;
+  }
+
+  .portfolio-sections > section::before,
+  .portfolio-sections > section::after {
+    animation: none;
+    transform: none;
+  }
+
+  .portfolio-sections > section::before {
+    opacity: 0.6;
+  }
+
+  .portfolio-sections > section::after {
+    opacity: 1;
   }
 
   .pixel-loader__pixel,
