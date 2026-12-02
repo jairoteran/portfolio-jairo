@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Ubuntu_Mono } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
 import { PixelLoader } from '@/components/portfolio/pixel-loader'
 import './globals.css'
 
@@ -40,6 +41,7 @@ export default function RootLayout({
       <body>
         <PixelLoader />
         {children}
+        <Analytics />
       </body>
     </html>
   )
